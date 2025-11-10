@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crochet by Abia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: url('picbg.jpeg') #C4AE9A;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(139, 115, 95, 0.25);
+            pointer-events: none;
+        }
+
+        /* Navigation - Desktop: 4 columns */
+        nav {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 30px 50px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 10;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #D4A574;
+            transform: scale(1.1);
+        }
+
+        /* Main Container - Desktop: 2 columns */
+        .container {
+            display: grid;
+            border: #2c2c2c solid 2px;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 60px 80px;
+            max-width: 1400px;
+            margin: 70px auto 0;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Left Content Box */
+        .content-box {
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .content-box h1 {
+            font-size: 72px;
+            color: #2c2c2c;
+            margin-bottom: 30px;
+            line-height: 1.1;
+        }
+
+        .content-box p {
+            font-size: 24px;
+            color: #4a4a4a;
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+
+        .social-handle {
+            font-size: 18px;
+            color: #2c2c2c;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        /* Social Icons */
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .social-icons a {
+            width: 45px;
+            height: 45px;
+            background: #2c2c2c;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: white;
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: #D4A574;
+            transform: translateY(-5px);
+        }
+
+        /* Right Image Box - Desktop: 2 images side by side */
+        .image-box {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            align-items: stretch;
+        }
+
+        .main-image, .side-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Footer Text */
+        .footer-text {
+            position: fixed;
+            bottom: 30px;
+            right: 80px;
+            font-size: 48px;
+            color: rgba(0, 0, 0, 0.3);
+            font-weight: bold;
+            letter-spacing: 3px;
+            z-index: 1;
+        }
+
+        /* ==================== TABLET RESPONSIVENESS (768px - 1024px) ==================== */
+        @media screen and (max-width: 1024px) {
+            /* Navigation: 2 columns on tablet */
+            nav {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 25px 40px;
+                gap: 15px;
+            }
+
+            nav a {
+                font-size: 16px;
+                letter-spacing: 1.5px;
+            }
+
+            /* Container: Single column on tablet */
+            .container {
+                grid-template-columns: 1fr;
+                padding: 40px 50px;
+                gap: 30px;
+                margin-top: 50px;
+            }
+
+            /* Reduce content box padding */
+            .content-box {
+                padding: 50px 40px;
+            }
+
+            /* Smaller heading on tablet */
+            .content-box h1 {
+                font-size: 56px;
+            }
+
+            /* Smaller paragraph text */
+            .content-box p {
+                font-size: 20px;
+                margin-bottom: 35px;
+            }
+
+            /* Image box: Single column on tablet */
+            .image-box {
+                grid-template-columns: 1fr;
+                padding: 15px;
+            }
+
+            /* Show only first image on tablet */
+            .side-image:last-child {
+                display: none;
+            }
+
+            /* Smaller footer text */
+            .footer-text {
+                font-size: 36px;
+                right: 50px;
+                bottom: 20px;
+            }
+        }
+
+        /* ==================== MOBILE RESPONSIVENESS (max 767px) ==================== */
+        @media screen and (max-width: 767px) {
+            /* Navigation: Stacked vertical on mobile */
+            nav {
+                grid-template-columns: 1fr;
+                padding: 20px;
+                gap: 10px;
+            }
+
+            nav a {
+                font-size: 16px;
+                padding: 12px;
+                background: rgba(255, 255, 255, 0.2);
+                border-radius: 5px;
+            }
+
+            /* Container: Full width, reduced padding */
+            .container {
+                grid-template-columns: 1fr;
+                padding: 30px 20px;
+                gap: 25px;
+                margin-top: 30px;
+                border-width: 1px;
+            }
+
+            /* Content box: Reduced padding */
+            .content-box {
+                padding: 30px 20px;
+            }
+
+            /* Much smaller heading on mobile */
+            .content-box h1 {
+                font-size: 42px;
+                margin-bottom: 20px;
+            }
+
+            /* Smaller paragraph */
+            .content-box p {
+                font-size: 18px;
+                margin-bottom: 25px;
+            }
+
+            /* Smaller social handle */
+            .social-handle {
+                font-size: 16px;
+                margin-bottom: 15px;
+            }
+
+            /* Smaller social icons */
+            .social-icons {
+                gap: 15px;
+            }
+
+            .social-icons a {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+
+            /* Image box: Single column, reduced padding */
+            .image-box {
+                padding: 10px;
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            /* Show only first image on mobile */
+            .side-image:last-child {
+                display: none;
+            }
+
+            /* Much smaller footer text */
+            .footer-text {
+                font-size: 24px;
+                right: 20px;
+                bottom: 15px;
+                letter-spacing: 2px;
+            }
+        }
+
+        /* ==================== EXTRA SMALL DEVICES (max 480px) ==================== */
+        @media screen and (max-width: 480px) {
+            nav a {
+                font-size: 14px;
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px 15px;
+                margin-top: 20px;
+            }
+
+            .content-box {
+                padding: 25px 15px;
+            }
+
+            /* Even smaller heading */
+            .content-box h1 {
+                font-size: 36px;
+                margin-bottom: 15px;
+            }
+
+            /* Even smaller paragraph */
+            .content-box p {
+                font-size: 16px;
+                margin-bottom: 20px;
+            }
+
+            .social-handle {
+                font-size: 14px;
+            }
+
+            .social-icons a {
+                width: 35px;
+                height: 35px;
+                font-size: 18px;
+            }
+
+            /* Minimal footer text */
+            .footer-text {
+                font-size: 18px;
+                right: 15px;
+                bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#shop">SHOP</a>
+        <a href="#custom">CUSTOM ORDER</a>
+        <a href="#about">ABOUT</a>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Left Content -->
+        <div class="content-box">
+            <h1>Crochet by<br>Abia</h1>
+            <p>Beautiful, cozy, and unique crochet items crafted just for you</p>
+            
+            <div class="social-handle">@heyabiacrochet</div>
+            
+            <div class="social-icons">
+                <a href="#" title="Instagram">📷</a>
+                <a href="#" title="Facebook">f</a>
+                <a href="#" title="Twitter">🐦</a>
+                <a href="#" title="LinkedIn">in</a>
+            </div>
+        </div>
+
+        <!-- Right Images -->
+        <div class="image-box">
+            <img src="handhooks.jpeg" alt="Crochet hands with yarn" class="side-image">
+            <img src="crochets.jpeg" alt="Crochet hooks collection" class="side-image">
+        </div>
+    </div>
+
+    <!-- Footer Text -->
+    <div class="footer-text">From your<br>hands</div>
+</body>
+</html>
